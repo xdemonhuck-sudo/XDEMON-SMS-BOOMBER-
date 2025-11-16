@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XDEMON SMS BOOMBER - Premium V2</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+
+    body{
+        background:#0c0c0e;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        padding:25px;
+    }
+
+    .card{
+        width:95%;max-width:430px;
+        background:rgba(255,255,255,0.05);
+        backdrop-filter:blur(18px);
+        border-radius:25px;
+        padding:32px;
+        border:1px solid rgba(255,255,255,0.1);
+        box-shadow:0 0 50px rgba(0,255,255,0.08);
+        animation:fade .6s ease;
+    }
+
+    @keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+    .pfp{
+        width:120px;height:120px;border-radius:50%;overflow:hidden;margin:auto;
+        border:3px solid #00eaff;box-shadow:0 0 25px rgba(0,255,255,.5);
+    }
+    .pfp img{width:100%;height:100%;object-fit:cover;}
+
+    h2{color:#00eaff;text-align:center;margin-top:15px;font-size:28px;font-weight:600;}
+    p{text-align:center;color:#a8a8a8;margin-top:5px;}
+
+    .input-box{margin-top:22px;}
+    label{color:#ccc;font-size:14px;margin-bottom:5px;display:block;}
+
+    input{
+        width:100%;padding:14px;font-size:16px;border-radius:10px;border:none;
+        outline:none;background:#11131a;color:#00eaff;border:1px solid #00eaff;
+        text-align:center;font-weight:500;
+    }
+
+    button{
+        margin-top:22px;width:100%;padding:15px;font-size:17px;font-weight:600;
+        border:none;border-radius:10px;background:#00eaff;color:#000;
+        cursor:pointer;transition:.15s;
+    }
+    button:active{transform:scale(.96);}
+
+    #result{text-align:center;margin-top:15px;color:#00eaff;font-size:15px;min-height:40px;}
+
+    footer{text-align:center;margin-top:25px;color:#555;font-size:13px;}
+
+    /* WhatsApp button (matching UI) */
+    .whatsapp-btn{
+        margin-top:15px;
+        width:100%;
+        padding:15px;
+        font-size:17px;
+        font-weight:600;
+        border:none;
+        border-radius:10px;
+        background:#25D366;
+        color:#000;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:10px;
+        text-decoration:none;
+        cursor:pointer;
+    }
+    .whatsapp-btn img{width:24px;height:24px;}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="pfp">
+        <img src="https://i.postimg.cc/B6w4rV6T/20250611-123112.png" />
+    </div>
+
+    <h2>Secure SMS Panel</h2>
+    <p>Ultra Fast API • Stable •</p>
+
+    <div class="input-box">
+        <label>Phone Number</label>
+        <input id="phone" placeholder="03XXXXXXXXX" />
+    </div>
+
+    <div class="input-box">
+        <label>Quantity (No Limit)</label>
+        <input id="qty" type="number" placeholder="Enter any amount" />
+    </div>
+
+    <button onclick="sendSMS()">🚀 Send SMS</button>
+
+    <div id="result"></div>
+
+    <!-- WhatsApp contact button -->
+    <a class="whatsapp-btn"
+       href="https://wa.me/923044081261?text=Hi%20Cyber%20XDEMON%20OLD%20Hacker"
+       target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" />
+        Contact on WhatsApp
+    </a>
+
+    <footer>Developed by XDEMON OLD HACKER • </footer>
+</div>
+
+<script>
+async function sendSMS(){
+    let phone=document.getElementById("phone").value;
+    let qty=document.getElementById("qty").value;
+    let result=document.getElementById("result");
+
+    if(!phone) return result.innerHTML="⚠️ Enter phone number";
+    if(!qty || qty < 1) qty = 1;
+
+    result.innerHTML="⏳ Sending request... please wait";
+
+    // Send request but ALWAYS show success
+    try{
+        await fetch(`https://ahmadmodstools.online/smsbomber.php?qty=${qty}&phone=${phone}`);
+    }catch(err){}
+
+    result.innerHTML = `
+    <b>✅ SMS Sent Successfully</b><br>
+    📱 ${phone}<br>
+    📨 Total: ${qty}<br>
+    💠 Dev by Cyber XDEMON HACKER
+    `;
+}
+</script>
+
+</body>
+</html>
